@@ -7,18 +7,20 @@ To allow modpack makers to define how the generic catalysts and the catalyst agi
 ### 🗂 Folder Structure for Recipes
 
 Inside the same datapack where you defined catalyst behavior, add the following:
-
+```yaml
 📁 data/
 └── 📁 createresourcegeodes/
 └── 📁 recipes/
-├── generic_catalyst_1.json
-└── catalyst_agitator.json
+    ├── generic_catalyst_1.json
+    └── catalyst_agitator.json
+```
 
 ---
 
 ### 🧱 Example: Crafting Recipe for Generic Catalyst 1
 
 📄 `generic_catalyst_1.json`
+
 ```json
 {
   "type": "minecraft:crafting_shaped",
@@ -36,8 +38,10 @@ Inside the same datapack where you defined catalyst behavior, add the following:
   }
 }
 ```
+
 🔨 Example: Crafting Recipe for Catalyst Agitator
-📄 catalyst_agitator.json
+📄 `catalyst_agitator.json`
+
 ```json
 {
   "type": "minecraft:crafting_shaped",
@@ -54,7 +58,8 @@ Inside the same datapack where you defined catalyst behavior, add the following:
   "result": {
     "item": "createresourcegeodes:catalyst_agitator"
   }
-}```
+}
+```
 
 📘 Notes
 You can use any recipe type supported by Minecraft: shaped, shapeless, smelting, etc.
