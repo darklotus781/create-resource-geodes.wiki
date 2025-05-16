@@ -23,17 +23,23 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 ```json
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GGG",
-    "GCG",
-    "GGG"
-  ],
+  "category": "misc",
   "key": {
-    "G": { "item": "minecraft:gold_ingot" },
-    "C": { "item": "minecraft:diamond" }
+    "B": {
+      "item": "minecraft:infested_stone"
+    },
+    "W": {
+      "item": "createresourcegeodes:catalyst_core"
+    }
   },
+  "pattern": [
+    "BBB",
+    "BWB",
+    "BBB"
+  ],
   "result": {
-    "item": "createresourcegeodes:generic_catalyst_1"
+    "count": 1,
+    "id": "createresourcegeodes:generic_catalyst_1"
   }
 }
 ```
@@ -43,19 +49,25 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 
 ```json
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " I ",
-    " S ",
-    " R "
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "createresourcegeodes:catalyst_activator_wand"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
   ],
-  "key": {
-    "I": { "item": "minecraft:iron_ingot" },
-    "S": { "item": "minecraft:stick" },
-    "R": { "item": "minecraft:redstone" }
-  },
   "result": {
-    "item": "createresourcegeodes:catalyst_agitator"
+    "count": 8,
+    "id": "createresourcegeodes:catalyst_agitator"
   }
 }
 ```
