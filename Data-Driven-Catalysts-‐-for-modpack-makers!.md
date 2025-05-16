@@ -50,7 +50,8 @@ Each catalyst block is defined like this:
   "cooldown": 100,
   "shape": "SPHERE",
   "radius": 3,
-  "fill_percentage": 0.75
+  "fill_percentage": 0.75,
+  "minimum_tier": 1
 }
 ```
 
@@ -63,6 +64,7 @@ Each catalyst block is defined like this:
 | `shape`          | string   | `SPHERE`| Shape of generation area: `CUBE` or `SPHERE`. |
 | `radius`         | int      | `3`     | Radius of the cube/sphere to generate in. |
 | `fill_percentage`| float    | `1.0`   | Chance per block position to place a block (0.0–1.0). |
+| `minimum_tier`   | int      | `1`     | Catalyst Agitator Tier Requirement, (1-4)
 
 You can define as few or as many of the generic catalysts as you want.
 
