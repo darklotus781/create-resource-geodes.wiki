@@ -1,8 +1,156 @@
-Starting with 0.2.1 on NeoForge 1.21.1, Create Resource Geodes supports data driven Catalysts which simply means you can create your own Catalysts with very little effort and control various aspects of them.
+# 📦 Custom Catalyst Configuration (Datapack + Resource Pack Guide)
 
-You can also add worldgen components to the datapack to spawn in your own geodes or structure files that contain the Catalysts for use in your modpack.
+This guide explains how to override the behavior and appearance of the **12 generic catalyst blocks** provided by the CreateResourceGeodes mod using a **datapack** and an optional **resource pack**.
 
-New items were added in 0.2.0, a Catalyst Core which by default is used to craft a catalyst.  Also the Catalyst Agitator which is a dust like item that is crafted to activate the catalyst and generate the related blocks.
+---
 
-5 Catalysts are included by default, Asurine, Crimsite, Ochrum, Veridium and if AE2 is installed, Sky Stone Catalyst.  
-There are 12 generic Catalysts `generic_catalyst_1` through `generic_catalyst_12` that have only basic properties defined which can be overridded in your modpack to produce any block in the game but has to be activated by the Agitator.  You can change that recipe via KubeJS to fit your needs.
+## 🔧 Part 1: Custom Catalyst Behavior via Datapack
+
+Generic catalyst blocks are named:
+
+```
+createresourcegeodes:generic_catalyst_1
+createresourcegeodes:generic_catalyst_2
+...
+createresourcegeodes:generic_catalyst_12
+```
+
+### 🗂 Folder Structure (Required)
+
+Place this inside a datapack in your world or modpack:
+```
+📁 datapacks/
+└── 📁 yourdatapack/
+    ├── pack.mcmeta
+    └── 📁 data/
+        └── createresourcegeodes/
+            └── createresourcegeodes/
+                └── catalysts/
+                    └── generic_catalyst_1.json
+```
+
+### 📄 pack.mcmeta
+
+```json
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Custom Catalyst Behavior"
+  }
+}
+```
+
+### 🧠 JSON Structure
+
+Each catalyst block is defined like this:
+
+```json
+{
+  "generator": "minecraft:diamond_ore",
+  "cooldown": 100,
+  "shape": "SPHERE",
+  "radius": 3,
+  "fill_percentage": 0.75
+}
+```
+
+### 📘 Field Explanations
+
+| Field            | Type     | Default | Description |
+|------------------|----------|---------|-------------|
+| `generator`      | string   | _none_  | The block to generate (must be a valid block ID). |
+| `cooldown`       | int      | `120`   | Ticks between activation (1 sec = 20 ticks). |
+| `shape`          | string   | `SPHERE`| Shape of generation area: `CUBE` or `SPHERE`. |
+| `radius`         | int      | `3`     | Radius of the cube/sphere to generate in. |
+| `fill_percentage`| float    | `1.0`   | Chance per block position to place a block (0.0–1.0). |
+
+You can define as few or as many of the generic catalysts as you want.
+
+---
+
+## 🎨 Part 2: Customize Appearance via Resource Pack
+
+To override the names, models, and textures, create a **resource pack** with the following structure:
+
+```
+📁 resourcepacks/
+└── 📁 catalyst_resources/
+    ├── pack.mcmeta
+    └── 📁 assets/
+        └── createresourcegeodes/
+            ├── lang/
+            │   └── en_us.json
+            ├── models/
+            │   ├── block/
+            │   │   └── generic_catalyst_1.json
+            │   └── item/
+            │       └── generic_catalyst_1.json
+            ├── blockstates/
+            │   └── generic_catalyst_1.json
+            └── textures/
+                └── block/
+                    └── my_custom_catalyst.png
+```
+
+### 📄 pack.mcmeta (Resource Pack)
+
+```json
+{
+  "pack": {
+    "pack_format": 34,
+    "description": "Custom Catalyst Textures"
+  }
+}
+```
+
+### 🈸 Lang File (`assets/createresourcegeodes/lang/en_us.json`)
+
+```json
+{
+  "block.createresourcegeodes.generic_catalyst_1": "Diamond Catalyst",
+  "item.createresourcegeodes.generic_catalyst_1": "Diamond Catalyst"
+}
+```
+
+### 🧱 Block Model (`models/block/generic_catalyst_1.json`)
+
+```json
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "createresourcegeodes:block/my_custom_catalyst"
+  }
+}
+```
+
+### 🎒 Item Model (`models/item/generic_catalyst_1.json`)
+
+```json
+{
+  "parent": "createresourcegeodes:block/generic_catalyst_1"
+}
+```
+
+---
+
+## 🧪 Testing Tips
+
+- Use `/reload` after placing your datapack and resource pack
+- Use `/datapack list` to confirm the datapack is active
+- Check `latest.log` for `[CatalystDebug]` output if you're using the debug helper
+
+---
+
+## 🙌 You're Done!
+
+Your custom catalyst now:
+- Generates the blocks **you choose**
+- Uses the **cooldown/shape/radius** you define
+- Has its own **name and appearance**
+
+Perfect for modpacks that want different catalysts like:
+- `Redstone Catalyst`
+- `Obsidian Catalyst`
+- `Netherite Catalyst`
+
+Let your creativity shape the overworld!
