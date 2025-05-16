@@ -14,11 +14,6 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 ├── generic_catalyst_1.json
 └── catalyst_agitator.json
 
-yaml
-Always show details
-
-Copy
-
 ---
 
 ### 🧱 Example: Crafting Recipe for Generic Catalyst 1
@@ -40,13 +35,10 @@ Copy
     "item": "createresourcegeodes:generic_catalyst_1"
   }
 }
+```
 🔨 Example: Crafting Recipe for Catalyst Agitator
 📄 catalyst_agitator.json
-
-json
-Always show details
-
-Copy
+```json
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
@@ -62,7 +54,8 @@ Copy
   "result": {
     "item": "createresourcegeodes:catalyst_agitator"
   }
-}
+}```
+
 📘 Notes
 You can use any recipe type supported by Minecraft: shaped, shapeless, smelting, etc.
 
