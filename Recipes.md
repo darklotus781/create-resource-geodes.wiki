@@ -4,9 +4,9 @@ To allow modpack makers to define how the generic catalysts and the catalyst agi
 
 ---
 
-### 🗂 Folder Structure for Recipes
+### 🗂 Folder Structure for Recipes  
 
-Inside the same datapack where you defined catalyst behavior, add the following:
+Inside the same datapack where you defined catalyst behavior, add the following:  
 ```yaml
 📁 data/
 └── 📁 createresourcegeodes/
@@ -17,8 +17,7 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 
 ---
 
-### 🧱 Example: Crafting Recipe for Generic Catalyst 1
-
+### 🧱 Example: Crafting Recipe for Generic Catalyst 1  
 📄 `generic_catalyst_1.json`
 
 ```json
@@ -39,8 +38,8 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 }
 ```
 
-🔨 Example: Crafting Recipe for Catalyst Agitator
-📄 `catalyst_agitator.json`
+### 🔨 Example: Crafting Recipe for Catalyst Agitator  
+📄 `catalyst_agitator.json`  
 
 ```json
 {
