@@ -61,7 +61,7 @@ Example (Tier-Based)
 
 Alternatively you may define your own custom Agitator.  
 Example (Custom Item-Based)  
-``json
+```json
 {
   "generator": "minecraft:iron_ore",
   "cooldown": 4000,
