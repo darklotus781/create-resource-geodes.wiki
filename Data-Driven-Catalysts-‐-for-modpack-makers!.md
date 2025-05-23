@@ -2,6 +2,10 @@
 
 This guide explains how to override the behavior and appearance of the **12 generic catalyst blocks** provided by the CreateResourceGeodes mod using a **datapack** and an optional **resource pack**.
 
+Catalysts are special blocks that generate ore or resources when "agitated" with the correct item. The system supports both:  
+* Tier-based Agitators (custom tools like catalyst_agitator_tier_1)
+* Custom Agitators (any item, including vanilla like minecraft:diamond)
+
 ---
 
 ## 🔧 Part 1: Custom Catalyst Behavior via Datapack
@@ -42,8 +46,8 @@ Place this inside a datapack in your world or modpack:
 
 ### 🧠 JSON Structure
 
-Each catalyst block is defined like this:
-
+Each catalyst block is defined like this:  
+Example (Tier-Based)  
 ```json
 {
   "generator": "minecraft:diamond_ore",
@@ -55,18 +59,34 @@ Each catalyst block is defined like this:
 }
 ```
 
+Alternatively you may define your own custom Agitator.  
+Example (Custom Item-Based)  
+``json
+{
+  "generator": "minecraft:iron_ore",
+  "cooldown": 4000,
+  "shape": "CUBE",
+  "radius": 2,
+  "fill_percentage": 0.25,
+  "custom_agitator_item": "minecraft:gunpowder"
+}
+```
+Note: If `custom_agitator_item` is defined, `minimum_tier` is ignored.  
+
 ### 📘 Field Explanations
 
-| Field            | Type     | Default | Description |
-|------------------|----------|---------|-------------|
-| `generator`      | string   | _none_  | The block to generate (must be a valid block ID). |
-| `cooldown`       | int      | `120`   | Ticks between activation (1 sec = 20 ticks). |
-| `shape`          | string   | `SPHERE`| Shape of generation area: `CUBE` or `SPHERE`. |
-| `radius`         | int      | `3`     | Radius of the cube/sphere to generate in. |
-| `fill_percentage`| float    | `1.0`   | Chance per block position to place a block (0.0–1.0). |
-| `minimum_tier`   | int      | `1`     | Catalyst Agitator Tier Requirement, (1-4)
+| Field               | Type   | Default   | Description                                                                 |
+|---------------------|--------|-----------|-----------------------------------------------------------------------------|
+| `generator`         | string | _none_    | The block to generate (must be a valid block ID).                          |
+| `cooldown`          | int    | `120`     | Ticks between activation (1 sec = 20 ticks).                               |
+| `shape`             | string | `SPHERE`  | Shape of generation area: `CUBE` or `SPHERE`.                              |
+| `radius`            | int    | `3`       | Radius of the cube/sphere to generate in.                                  |
+| `fill_percentage`   | float  | `1.0`     | Chance per block position to place a block (range: 0.0–1.0).               |
+| `minimum_tier`      | int    | `1`       | Required Catalyst Agitator Tier (1–4). Ignored if `custom_agitator_item` is present. |
+| `custom_agitator_item` | string | _none_    | If defined, this item is required to activate the catalyst (e.g., `minecraft:diamond`). Overrides tier system. |
 
-You can define as few or as many of the generic catalysts as you want.
+
+You can define as few or as many of the generic catalysts as you want within the 1-12 limit.
 
 ---
 
