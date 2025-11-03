@@ -1,10 +1,10 @@
-## 🧪 Define Recipes for Catalysts and the Agitator
+## Define Recipes for Catalysts and the Agitator
 
 To allow modpack makers to define how the generic catalysts and the catalyst agitator are crafted, you can create **custom crafting recipes** in the same datapack.
 
 ---
 
-### 🗂 Folder Structure for Recipes  
+### Folder Structure for Recipes  
 
 Inside the same datapack where you defined catalyst behavior, add the following:  
 ```yaml
@@ -17,7 +17,7 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 
 ---
 
-### 🧱 Example: Crafting Recipe for Generic Catalyst 1  
+### Example: Crafting Recipe for Generic Catalyst 1  
 📄 `generic_catalyst_1.json`
 
 ```json
@@ -44,7 +44,7 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 }
 ```
 
-### 🔨 Example: Crafting Recipe for Catalyst Agitator  
+### Example: Crafting Recipe for Catalyst Agitator  
 📄 `catalyst_agitator.json`  
 
 ```json
@@ -72,7 +72,7 @@ Inside the same datapack where you defined catalyst behavior, add the following:
 }
 ```
 
-📘 Notes
+Notes
 You can use any recipe type supported by Minecraft: shaped, shapeless, smelting, etc.
 
 These JSON files live under data/createresourcegeodes/recipes/ in your datapack.
