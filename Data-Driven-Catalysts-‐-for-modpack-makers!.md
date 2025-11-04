@@ -193,3 +193,15 @@ Perfect for modpacks that want different catalysts like:
 - `Netherite Catalyst`
 
 Let your creativity shape the overworld!
+
+# Download Examples:
+- AE2 Skystone Catalyst + Worldgen Geode
+  - [Data Pack](https://lithiumcraft.com/files/createresourcegeodes/datapack/ae2.zip) / [Resource Pack](https://lithiumcraft.com/files/createresourcegeodes/resourcepack/ae2.zip)
+- Create Ore Stone (Asurine, Crimsite, Ochrum, Veridium) Catalysts + Worldgen Geodes
+  - [Data Pack](https://lithiumcraft.com/files/createresourcegeodes/datapack/create.zip) / [Resource Pack](https://lithiumcraft.com/files/createresourcegeodes/resourcepack/create.zip)
+- Diamond Catalyst, Frozen Catalyst, Radioactive Catalyst + Worldgen Geodes
+  - [Data Pack](https://lithiumcraft.com/files/createresourcegeodes/datapack/custom.zip) / [Resource Pack](https://lithiumcraft.com/files/createresourcegeodes/resourcepack/custom.zip)
+
+> Note: If you choose to mix and match or merge multiple datapacks / resource packs together, you need to merge the language files and the worldgen template pools.
+
+* Remember to Enable Resource Packs and Datapacks at Worldgen, use OpenLoader or KubeJs.  Don't drop in a pack and expect the player to enable or worldgen will not work.
